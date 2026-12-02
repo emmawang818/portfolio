@@ -1,3 +1,34 @@
+// Only the biography and journey copy change language; preserve the gallery UI.
+(()=>{
+ const toggle=document.querySelector('#copy-language');
+ const groups=[
+  ['.bio p',[
+   '嗨，很高兴在这里遇见你！',
+   '我是王露露（Emma Wang），一名拥有三年经验的 UX/UI 设计师，毕业于江南大学交互与体验设计专业，获硕士学位。在锐捷网络，我为全球用户设计产品体验。',
+   '我的设计涵盖企业级平台、移动应用和对话式 AI。我擅长将复杂的工作流程转化为清晰、直观的体验，帮助用户高效完成任务。',
+   '我相信，好的设计始于对人的理解：兼顾视觉表达与易用性，解决真实的问题。'
+  ]],
+  ['.film-meta span:last-child',['交互体验设计师','硕士','学士']],
+  ['.film-history h3',['锐捷网络股份有限公司','江南大学 · 交互与体验设计','西安外国语大学 · 会展经济与管理']],
+  ['.film-history article p',[
+   '负责面向国内外用户的企业级平台、移动应用及 AI 产品的交互与界面设计，推动从用户研究到产品上线的完整设计流程。',
+   '系统学习交互与体验设计，探索用户研究与设计实践；获第三届台湾国际大学生年度艺术奖铜奖。',
+   'GPA：4.1/5.0 · 专业前 1% · 多次获得校级奖学金'
+  ]]
+ ];
+ const entries=groups.flatMap(([selector,translations])=>Array.from(document.querySelectorAll(selector),(el,i)=>({el,en:el.textContent,zh:translations[i]})));
+ let language='en';
+ try{if(localStorage.getItem('portfolio-copy-language')==='zh')language='zh';}catch{}
+ function apply(){
+  entries.forEach(({el,en,zh})=>{el.textContent=language==='zh'?zh:en;el.lang=language==='zh'?'zh-CN':'en';el.classList.toggle('chinese-copy',language==='zh');});
+  toggle.dataset.language=language;
+  toggle.setAttribute('aria-pressed',String(language==='zh'));
+  toggle.setAttribute('aria-label',language==='zh'?'Switch biography and experience to English':'将自我介绍和个人经历切换为中文');
+  toggle.title=language==='zh'?'切换为英文':'Switch to Chinese';
+ }
+ toggle.addEventListener('click',()=>{language=language==='en'?'zh':'en';apply();try{localStorage.setItem('portfolio-copy-language',language);}catch{}});
+ apply();
+})();
 const touchProjects=matchMedia('(hover:none), (pointer:coarse)').matches;
 const mobileEffects=matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;

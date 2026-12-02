@@ -429,3 +429,12 @@ html{scroll-snap-type:none}
 @media(max-width:760px) and (pointer:coarse){.js-motion .film-experience::before{border-radius:24px;transform:none}}
 
 .project--sme>span{white-space:normal;text-wrap:balance}
+
+/* Quiet, always accessible switch for biography and journey copy only. */
+.copy-language{position:fixed;left:24px;bottom:24px;z-index:1000;display:flex;align-items:center;gap:7px;min-width:64px;min-height:40px;padding:8px 10px;border:1px solid #ffffff24;border-radius:20px;background:rgba(0,0,0,.72);color:#999;font:12px/1.2 'Public Sans','PingFang SC',sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.copy-language .language-divider{color:#666}
+.copy-language[data-language="en"] [lang="en"],.copy-language[data-language="zh"] [lang="zh-CN"]{color:#fff}
+.copy-language:hover{border-color:#ffffff60}
+.copy-language:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.bio p.chinese-copy,.film-history .chinese-copy{font-family:'PingFang SC','PingFang HK','Microsoft YaHei',sans-serif;letter-spacing:normal;text-transform:none;line-height:1.75;word-break:normal;overflow-wrap:break-word}
+@media(max-width:760px){.copy-language{left:16px;bottom:max(16px,env(safe-area-inset-bottom));min-height:44px}}
